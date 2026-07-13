@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Day 2 — Facilitator Guide | For Your Eyes Only</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0A1628;--navy2:#0d1d35;--teal:#00C9B1;--coral:#E8573A;
+  --gold:#F0A500;--cream:#F5F0E8;--white:#FFFFFF;--gray:#8892A4;
+  --light:#D1D9E6;--purple:#7B5EA7;--green:#2ECC71;--red:#E74C3C;
+  --font-display:'Bebas Neue',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'Space Mono',monospace;
+}
+html,body{background:var(--navy);color:var(--cream);font-family:var(--font-body);min-height:100%;overflow-y:auto}
+
+.top-bar{background:#060E1C;border-bottom:2px solid var(--coral);padding:16px 24px;position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center}
+.top-bar-title{font-family:var(--font-display);font-size:22px;color:var(--coral);letter-spacing:1px}
+.top-bar-sub{font-family:var(--font-mono);font-size:10px;color:var(--gray);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.private-badge{background:rgba(231,76,60,0.15);border:1px solid var(--red);color:var(--red);font-family:var(--font-mono);font-size:10px;letter-spacing:2px;padding:6px 12px;border-radius:4px;text-transform:uppercase}
+
+.container{max-width:780px;margin:0 auto;padding:24px 20px 80px}
+
+.session-card{background:var(--navy2);border-radius:14px;margin-bottom:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.07)}
+.session-header{padding:18px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;-webkit-user-select:none}
+.session-header:active{opacity:0.8}
+.session-header-left{display:flex;gap:14px;align-items:center}
+.session-badge{font-family:var(--font-display);font-size:13px;padding:4px 12px;border-radius:20px;letter-spacing:1px;flex-shrink:0}
+.session-name{font-size:16px;font-weight:700;color:var(--white)}
+.session-time{font-family:var(--font-mono);font-size:11px;color:var(--gray);margin-top:2px}
+.chevron{font-size:18px;color:var(--gray);transition:transform 0.3s;flex-shrink:0}
+.session-card.open .chevron{transform:rotate(180deg)}
+.session-body{display:none;padding:0 20px 20px;border-top:1px solid rgba(255,255,255,0.06)}
+.session-card.open .session-body{display:block}
+
+.block{margin-top:16px}
+.block-label{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;font-weight:700}
+.block-label.teal{color:var(--teal)}
+.block-label.coral{color:var(--coral)}
+.block-label.gold{color:var(--gold)}
+.block-label.red{color:var(--red)}
+.block-label.purple{color:var(--purple)}
+.block-label.green{color:var(--green)}
+
+.cue{background:rgba(0,201,177,0.08);border-left:3px solid var(--teal);border-radius:0 6px 6px 0;padding:12px 14px;font-size:14px;color:var(--white);line-height:1.6;font-style:italic;margin-bottom:8px}
+.cue.coral{background:rgba(232,87,58,0.08);border-left-color:var(--coral)}
+.cue.gold{background:rgba(240,165,0,0.08);border-left-color:var(--gold)}
+.cue.purple{background:rgba(123,94,167,0.08);border-left-color:var(--purple)}
+
+.watch-item{display:flex;gap:10px;padding:10px 12px;background:rgba(255,255,255,0.03);border-radius:6px;margin-bottom:6px;font-size:13px;color:var(--light);line-height:1.5}
+.watch-icon{flex-shrink:0;font-size:16px}
+
+.fix-item{display:flex;gap:10px;padding:10px 12px;background:rgba(231,76,60,0.06);border-radius:6px;margin-bottom:6px;font-size:13px;color:var(--light);line-height:1.5;border-left:2px solid var(--red)}
+
+.done-box{background:rgba(46,204,113,0.08);border:1px solid rgba(46,204,113,0.25);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--light);line-height:1.6;margin-top:8px}
+.done-box strong{color:var(--green)}
+
+.transition-box{background:rgba(240,165,0,0.08);border:1px solid rgba(240,165,0,0.3);border-radius:8px;padding:12px 16px;margin-top:14px}
+.transition-label{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
+.transition-text{font-size:14px;color:var(--white);font-style:italic;line-height:1.5}
+
+.slide-tracker{background:rgba(255,255,255,0.03);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+.slide-tracker-label{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-bottom:8px}
+.slide-pills{display:flex;flex-wrap:wrap;gap:6px}
+.slide-pill{background:rgba(0,201,177,0.1);border:1px solid rgba(0,201,177,0.2);border-radius:4px;font-family:var(--font-mono);font-size:10px;color:var(--teal);padding:3px 8px}
+
+.notes-area{width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:12px 14px;color:var(--cream);font-size:14px;font-family:var(--font-body);line-height:1.6;resize:vertical;min-height:80px;outline:none;margin-top:8px}
+.notes-area:focus{border-color:rgba(0,201,177,0.4)}
+.notes-area::placeholder{color:var(--gray);font-style:italic}
+
+.day-overview{background:rgba(232,87,58,0.06);border:1px solid rgba(232,87,58,0.2);border-radius:12px;padding:20px;margin-bottom:20px}
+.day-overview-title{font-family:var(--font-display);font-size:28px;color:var(--white);margin-bottom:12px;line-height:1}
+.day-overview-row{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px;color:var(--light);line-height:1.5}
+.day-overview-row:last-child{border-bottom:none}
+.day-overview-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+
+.ref-link{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:rgba(255,255,255,0.03);border-radius:8px;text-decoration:none;border:1px solid rgba(255,255,255,0.06);transition:all 0.15s;margin-bottom:6px}
+.ref-link:hover,.ref-link:active{background:rgba(0,201,177,0.08);border-color:rgba(0,201,177,0.3)}
+.ref-link-icon{font-size:18px;flex-shrink:0}
+.ref-link-title{font-size:12px;font-weight:600;color:var(--white);margin-bottom:2px}
+.ref-link-why{font-size:11px;color:var(--gray);line-height:1.4}
+.ref-link-arrow{font-size:11px;color:var(--teal);margin-top:3px;display:block}
+
+.demo-note{background:rgba(232,87,58,0.08);border:1px solid rgba(232,87,58,0.25);border-radius:8px;padding:14px 16px;margin-top:8px}
+.demo-note-label{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--coral);text-transform:uppercase;margin-bottom:6px}
+.demo-note-text{font-size:13px;color:var(--light);line-height:1.6}
+
+.energizer-block{background:rgba(232,87,58,0.08);border:1px solid rgba(232,87,58,0.25);border-radius:12px;padding:20px;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div>
+    <div class="top-bar-title">Day 2 — Facilitator Guide</div>
+    <div class="top-bar-sub">Kittivisianwood AI Studio · July 14 2026</div>
+  </div>
+  <div class="private-badge">🔒 Facilitator Only</div>
+</div>
+
+<div class="container">
+
+  <!-- DAY OVERVIEW -->
+  <div class="day-overview">
+    <div class="day-overview-title">THE DAY AT A GLANCE</div>
+    <div class="day-overview-row"><div class="day-overview-dot" style="background:var(--coral)"></div>9:00 — Energizer: Prompt Battle (you facilitate)</div>
+    <div class="day-overview-row"><div class="day-overview-dot" style="background:var(--teal)"></div>9:15 — S1: Industry Viewing Debrief + Sentence Lock (30 min)</div>
+    <div class="day-overview-row"><div class="day-overview-dot" style="background:var(--teal)"></div>9:45 — S2: Claude + OpenArt Overview (60 min)</div>
+    <div class="day-overview-row"><div class="day-overview-dot" style="background:var(--gold)"></div>10:45 — S3: Visual Language + Style References (45 min)</div>
+    <div class="day-overview-row"><div class="day-overview-dot" style="background:var(--purple)"></div>11:30 — S4: Meshy AI (30 min)</div>
+    <div class="day-overview-row"><div class="day-overview-dot" style="background:var(--gray)"></div>12:00 — Lunch</div>
+    <div class="day-overview-row"><div class="day-overview-dot" style="background:var(--teal)"></div>1:00 — S5: OpenArt Generation (90 min)</div>
+    <div class="day-overview-row"><div class="day-overview-dot" style="background:var(--coral)"></div>2:30 — S6: Moodboard Refinement (60 min)</div>
+    <div class="day-overview-row"><div class="day-overview-dot" style="background:var(--gold)"></div>3:30 — S7: Day 3 Client Meeting Prep (30 min)</div>
+    <div class="day-overview-row"><div class="day-overview-dot" style="background:var(--green)"></div><strong style="color:var(--gold)">Day 2 output:</strong> Sentences locked · OpenArt concept images · Visual language decided · Meshy assets built · Moodboard refined · Day 3 roles assigned</div>
+  </div>
+
+  <!-- ENERGIZER -->
+  <div class="energizer-block">
+    <div class="block-label coral">⚡ Energizer — Prompt Battle · 9:00 – 9:15</div>
+    <div style="font-size:14px;color:var(--light);line-height:1.7;margin-bottom:12px">Put a generated image on screen — no context, no hints. Teams have 60 seconds to write the prompt they think created it. Reveal the real prompt. Closest team wins the round. Three rounds. Winning team goes first in OpenArt today.</div>
+    <div class="watch-item"><div class="watch-icon">💡</div>Pick images that are specific and interesting — not generic landscapes. A Kittitian street at golden hour. A cybersecurity dashboard glowing in a dark office. Something with detail students have to work to describe.</div>
+    <div class="watch-item"><div class="watch-icon">💡</div>This directly primes today's core skill — reading an image and translating it into language. The debrief after each round: "What details in the prompt made the biggest difference?"</div>
+    <textarea class="notes-area" placeholder="Energizer notes..."></textarea>
+  </div>
+
+  <!-- SESSION 1 -->
+  <div class="session-card open">
+    <div class="session-header" onclick="toggleCard(this)">
+      <div class="session-header-left">
+        <div class="session-badge" style="background:rgba(0,201,177,0.15);color:var(--teal)">S1</div>
+        <div>
+          <div class="session-name">Industry Viewing Debrief + Sentence Lock</div>
+          <div class="session-time">9:15 – 9:45 · 30 minutes · Full group</div>
+        </div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="session-body">
+
+      <div class="slide-tracker">
+        <div class="slide-tracker-label">Slides in this session</div>
+        <div class="slide-pills">
+          <span class="slide-pill">Slides 3–5</span>
+          <span class="slide-pill">What Did You Watch?</span>
+          <span class="slide-pill">Sentence Lock</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label teal">What this session achieves</div>
+        <div class="watch-item"><div class="watch-icon">🎯</div>Day 1's industry viewing gets processed collectively. Then the creative direction sentences from Day 1 get reviewed and frozen — no more changes until after Day 3.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label teal">The debrief — 2 min per team</div>
+        <div class="watch-item"><div class="watch-icon">❓</div>"One thing a video did brilliantly that you want to steal"</div>
+        <div class="watch-item"><div class="watch-icon">❓</div>"One thing a video did badly that you're going to avoid"</div>
+        <div class="watch-item"><div class="watch-icon">❓</div>"One question the viewing raised about your own direction"</div>
+        <div style="font-size:12px;color:var(--gray);font-style:italic;margin-top:6px">Keep it fast. Specific observations only — no lengthy analysis.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label teal">The sentence lock</div>
+        <div class="cue">"Before we touch any tool today — your sentences need to be solid. Read them out loud. If they could apply to any client — rewrite them now. After this session they're frozen."</div>
+        <div class="watch-item"><div class="watch-icon">🗣️</div>Each team reads both sentences out loud. The room listens.</div>
+        <div class="watch-item"><div class="watch-icon">🗣️</div>You give one note per team — affirm or push. Be direct. Vague sentences create vague films.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label red">Watch for</div>
+        <div class="fix-item"><div class="watch-icon">⚠️</div>Teams who rewrote their sentences overnight without the room seeing. Ask them to explain the change — was it an improvement or just different?</div>
+        <div class="fix-item"><div class="watch-icon">⚠️</div>SCASPA team sentences may still be too broad. Their brief covers everything. Push: "Pick ONE thing SCASPA does that no one else does. Start there."</div>
+        <div class="fix-item"><div class="watch-icon">⚠️</div>Remote students who feel rushed during the lock. Give them an extra 30 seconds to type their sentence in chat if needed — read it aloud for them.</div>
+      </div>
+
+      <div class="done-box">
+        <strong>Done when:</strong> Every team's sentences are locked, read aloud, and the room has heard them. Write the best ones down — you'll need them during Day 3 prep.
+      </div>
+
+      <div class="transition-box">
+        <div class="transition-label">Move to Session 2</div>
+        <div class="transition-text">"Sentences locked. Now the tools come alive — and you need to understand what you're working with before you generate a single image."</div>
+      </div>
+
+      <textarea class="notes-area" placeholder="Write down each team's locked sentences here..."></textarea>
+    </div>
+  </div>
+
+  <!-- SESSION 2 -->
+  <div class="session-card">
+    <div class="session-header" onclick="toggleCard(this)">
+      <div class="session-header-left">
+        <div class="session-badge" style="background:rgba(0,201,177,0.15);color:var(--teal)">S2</div>
+        <div>
+          <div class="session-name">Claude + OpenArt Overview</div>
+          <div class="session-time">9:45 – 10:45 · 60 minutes · Teaching + Demo</div>
+        </div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="session-body">
+
+      <div class="slide-tracker">
+        <div class="slide-tracker-label">Slides in this session</div>
+        <div class="slide-pills">
+          <span class="slide-pill">Slides 6–19</span>
+          <span class="slide-pill">Bad vs Good Prompt</span>
+          <span class="slide-pill">Think Prompt Generate</span>
+          <span class="slide-pill">5-Step Workflow</span>
+          <span class="slide-pill">OpenArt 5 Modules</span>
+          <span class="slide-pill">Which Module When</span>
+          <span class="slide-pill">Demo + Your Turn</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label teal">What this session achieves</div>
+        <div class="watch-item"><div class="watch-icon">🎯</div>Students understand all five OpenArt modules before touching any of them. They also understand the thinking workflow — think, then prompt, then generate. Not the other way around.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label teal">Bad vs Good Prompt — make it real</div>
+        <div class="watch-item"><div class="watch-icon">💻</div>Show the bad prompt on screen: "A car wash in the Caribbean." Generate it live. Show the output — generic, could be anywhere.</div>
+        <div class="watch-item"><div class="watch-icon">💻</div>Now show the good prompt. Generate it live. The difference should be stark.</div>
+        <div class="watch-item"><div class="watch-icon">🗣️</div>Ask: "What specifically in the prompt made that difference?" Get 2–3 answers before moving on.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label teal">The 5-module walkthrough</div>
+        <div class="watch-item"><div class="watch-icon">🎨</div><strong style="color:var(--white)">Image</strong> — show one generation live. Claude prompt first, then paste into OpenArt.</div>
+        <div class="watch-item"><div class="watch-icon">👤</div><strong style="color:var(--white)">Character Builder</strong> — open it, show the interface, explain why consistency matters. Red Alert here: build before Week 3.</div>
+        <div class="watch-item"><div class="watch-icon">🎬</div><strong style="color:var(--white)">Video</strong> — show the interface only. Don't generate. "You'll use this from Day 9. Understanding it now changes how you build your images today."</div>
+        <div class="watch-item"><div class="watch-icon">🎭</div><strong style="color:var(--white)">Director</strong> — describe it, don't demo it fully. "This is the payoff of everything you build in Weeks 1 and 2."</div>
+        <div class="watch-item"><div class="watch-icon">🎵</div><strong style="color:var(--white)">Audio</strong> — quick mention only. "Speed scoring. Suno and ElevenLabs are your dedicated audio tools."</div>
+      </div>
+
+      <div class="demo-note">
+        <div class="demo-note-label">Demo — Genzcarwash First Asset</div>
+        <div class="demo-note-text">Generate 3–4 Genzcarwash concept images live using Claude-first workflow each time. Narrate every decision. Show the iteration — first generation isn't always the keeper. Students watch the real process, not a polished result.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label red">Watch for</div>
+        <div class="fix-item"><div class="watch-icon">⚠️</div>Students opening OpenArt before the demo is done. Remind them: "Watch the full demo first. Your turn comes after."</div>
+        <div class="fix-item"><div class="watch-icon">⚠️</div>Students skipping the Claude step and going straight to OpenArt. This is the habit that needs to be built today — not enforced as a rule, but modelled until it feels natural.</div>
+        <div class="fix-item"><div class="watch-icon">⚠️</div>The 30-minute "Your Turn" after the demo — circulate actively. Any team not using Claude first, ask them: "What did Claude say about this scene?" If they haven't asked Claude — they haven't started yet.</div>
+      </div>
+
+      <div class="done-box">
+        <strong>Done when:</strong> Every team has generated at least 3 concept images using the Claude-first workflow. Not perfect images — just real attempts at the process.
+      </div>
+
+      <div class="transition-box">
+        <div class="transition-label">Move to Session 3</div>
+        <div class="transition-text">"You've seen the tools. Now let's decide which visual world your client lives in — and which style of film tells their story best."</div>
+      </div>
+
+      <textarea class="notes-area" placeholder="Notes from Session 2 — who's struggling with prompting? Who cracked it?"></textarea>
+    </div>
+  </div>
+
+  <!-- SESSION 3 -->
+  <div class="session-card">
+    <div class="session-header" onclick="toggleCard(this)">
+      <div class="session-header-left">
+        <div class="session-badge" style="background:rgba(240,165,0,0.15);color:var(--gold)">S3</div>
+        <div>
+          <div class="session-name">Visual Language + Style References</div>
+          <div class="session-time">10:45 – 11:30 · 45 minutes · Teaching + Discussion</div>
+        </div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="session-body">
+
+      <div class="slide-tracker">
+        <div class="slide-tracker-label">Slides in this session</div>
+        <div class="slide-pills">
+          <span class="slide-pill">Slides 20–24</span>
+          <span class="slide-pill">Four Visual Languages</span>
+          <span class="slide-pill">Which is Yours?</span>
+          <span class="slide-pill">Show Client the Styles</span>
+          <span class="slide-pill">Identify Your Language</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label gold">What this session achieves</div>
+        <div class="watch-item"><div class="watch-icon">🎯</div>Every team identifies which visual language fits their brief. They also understand the six production styles in the Master Hub and know they'll use them with their client on Day 3.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label gold">The four visual languages — keep it grounded</div>
+        <div class="watch-item"><div class="watch-icon">1️⃣</div><strong style="color:var(--white)">Character-driven</strong> — Outsource Dev. A face, a story, someone the audience follows.</div>
+        <div class="watch-item"><div class="watch-icon">2️⃣</div><strong style="color:var(--white)">Non-character cinematic</strong> — Digicel, SCASPA. Location, product, atmosphere. No protagonist.</div>
+        <div class="watch-item"><div class="watch-icon">3️⃣</div><strong style="color:var(--white)">Logo & motion graphics</strong> — All five clients. Brand assets in motion.</div>
+        <div class="watch-item"><div class="watch-icon">4️⃣</div><strong style="color:var(--white)">Infographic & data visual</strong> — IRD, ECCB, Digicel. Information made visual through animation.</div>
+        <div style="font-size:12px;color:var(--gray);font-style:italic;margin-top:6px">Most films use more than one. Genzcarwash demos all four — show this live.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label gold">The Style References slide — this is important</div>
+        <div class="cue gold">"Open the Master Hub. Go to Style References — Section 05. These are the six production styles your client can actually choose from. On Day 3, you'll open this with your client and show them the reference videos. Their reaction gives you your visual direction."</div>
+        <div class="watch-item"><div class="watch-icon">💻</div>Open the Master Hub live. Navigate to Style References. Show one reference video per style — 60 seconds each. Fast.</div>
+        <div class="watch-item"><div class="watch-icon">🗣️</div>After each one: "Does this feel like your client — or does it feel like something they'd avoid?"</div>
+        <div class="watch-item"><div class="watch-icon">🗣️</div>Don't let teams decide yet — this is preview only. The client confirms on Day 3.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label gold">The 10-minute identification task</div>
+        <div class="watch-item"><div class="watch-icon">📝</div>Teams note: which visual language fits their brief, and which TWO styles from the Master Hub they want to show their client on Day 3.</div>
+        <div class="watch-item"><div class="watch-icon">📝</div>No generating yet — this is notes only. Session 4 onwards is when tools open.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label red">Watch for</div>
+        <div class="fix-item"><div class="watch-icon">⚠️</div>Teams choosing styles based on what looks coolest rather than what fits the brief. Ask: "Would your client's audience respond to this? Is this the right register for a government tax authority / central bank / telecom?"</div>
+        <div class="fix-item"><div class="watch-icon">⚠️</div>ECCB and IRD teams gravitating toward 3D/CGI because it looks impressive. Redirect: "Who is your audience? A grandmother in Grenada? Does 3D CGI feel approachable to her?"</div>
+      </div>
+
+      <div class="done-box">
+        <strong>Done when:</strong> Every team has identified their visual language and two style references to show their client on Day 3.
+      </div>
+
+      <div class="transition-box">
+        <div class="transition-label">Move to Session 4</div>
+        <div class="transition-text">"You know what visual world your client lives in. Now let's build something in 3D first — because seeing your assets from every angle makes your prompts dramatically better."</div>
+      </div>
+
+      <textarea class="notes-area" placeholder="Notes — which styles are each team leaning toward?"></textarea>
+    </div>
+  </div>
+
+  <!-- SESSION 4 -->
+  <div class="session-card">
+    <div class="session-header" onclick="toggleCard(this)">
+      <div class="session-header-left">
+        <div class="session-badge" style="background:rgba(123,94,167,0.15);color:var(--purple)">S4</div>
+        <div>
+          <div class="session-name">Meshy AI — Build in 3D First</div>
+          <div class="session-time">11:30 – 12:00 · 30 minutes · Demo + Team work</div>
+        </div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="session-body">
+
+      <div class="slide-tracker">
+        <div class="slide-tracker-label">Slides in this session</div>
+        <div class="slide-pills">
+          <span class="slide-pill">Slides 25–28</span>
+          <span class="slide-pill">Why 3D?</span>
+          <span class="slide-pill">Watch Me Build</span>
+          <span class="slide-pill">Your Turn</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label purple">What this session achieves</div>
+        <div class="watch-item"><div class="watch-icon">🎯</div>Teams build 2–3 Meshy assets they'll use as image references in OpenArt this afternoon. The 3D work is not the deliverable — the OpenArt images it enables are.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label purple">Your key framing</div>
+        <div class="cue purple">"You're not building a 3D film. You're building a reference. When you've seen an asset from every angle in 3D — you describe it to OpenArt with a precision you couldn't have had otherwise."</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label purple">Live demo — Genzcarwash in Meshy</div>
+        <div class="watch-item"><div class="watch-icon">💻</div>Generate: the car wash tunnel, a gaming station, the hero car. Use Claude to write each Meshy prompt first.</div>
+        <div class="watch-item"><div class="watch-icon">💻</div>Screenshot the best angles. Save them. Show students: "This screenshot goes into OpenArt as my image reference this afternoon."</div>
+        <div class="watch-item"><div class="watch-icon">⏱️</div>Keep demo to 8 minutes. Teams need 20 minutes to build their own.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label purple">Teams build (20 min)</div>
+        <div class="watch-item"><div class="watch-icon">📌</div>Each team: 2–3 assets that will actually appear in their film. Claude-first for each Meshy prompt.</div>
+        <div class="watch-item"><div class="watch-icon">📌</div>Screenshot best angles. Save before lunch. These go into OpenArt this afternoon.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label red">Watch for</div>
+        <div class="fix-item"><div class="watch-icon">⚠️</div>Teams spending too long perfecting Meshy outputs. Remind them: "The Meshy render is a reference, not a deliverable. Good enough to inform a prompt is good enough."</div>
+        <div class="fix-item"><div class="watch-icon">⚠️</div>Teams building things that won't appear in their film. Ask: "Is this in your storyboard? Does your client need to see this asset?" Keep them focused.</div>
+      </div>
+
+      <div class="done-box">
+        <strong>Done when:</strong> Every team has 2–3 Meshy renders screenshotted and saved. They know which screenshots go into OpenArt this afternoon.
+      </div>
+
+      <textarea class="notes-area" placeholder="Notes from Meshy session — which teams have strong assets?"></textarea>
+    </div>
+  </div>
+
+  <!-- LUNCH -->
+  <div class="session-card">
+    <div class="session-header" onclick="toggleCard(this)">
+      <div class="session-header-left">
+        <div class="session-badge" style="background:rgba(136,146,164,0.15);color:var(--gray)">🍽️</div>
+        <div>
+          <div class="session-name">Lunch</div>
+          <div class="session-time">12:00 – 1:00 · 60 minutes</div>
+        </div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="session-body">
+      <div style="font-size:14px;color:var(--light);line-height:1.7;margin-top:12px">While they eat — look at what each team generated in Session 2. Who has strong concept images? Who has generic outputs that need more specificity? Come back ready to address the weakest team first in Session 5.</div>
+      <div class="watch-item" style="margin-top:12px"><div class="watch-icon">💡</div>Check in with remote students during lunch if possible. Ask how the morning felt — remote participants sometimes feel behind when tools are being demoed live.</div>
+      <textarea class="notes-area" placeholder="Lunch observations..."></textarea>
+    </div>
+  </div>
+
+  <!-- SESSION 5 -->
+  <div class="session-card">
+    <div class="session-header" onclick="toggleCard(this)">
+      <div class="session-header-left">
+        <div class="session-badge" style="background:rgba(0,201,177,0.15);color:var(--teal)">S5</div>
+        <div>
+          <div class="session-name">OpenArt Generation — Meshy Meets Prompts</div>
+          <div class="session-time">1:00 – 2:30 · 90 minutes · Team work</div>
+        </div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="session-body">
+
+      <div class="slide-tracker">
+        <div class="slide-tracker-label">Slides in this session</div>
+        <div class="slide-pills">
+          <span class="slide-pill">Slides 29–33</span>
+          <span class="slide-pill">The Experiment</span>
+          <span class="slide-pill">Demo: Meshy → OpenArt</span>
+          <span class="slide-pill">Concept Library</span>
+          <span class="slide-pill">Your Turn</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label teal">What this session achieves</div>
+        <div class="watch-item"><div class="watch-icon">🎯</div>Teams build their full concept image library — minimum 5 strong images that could go in a client presentation. Every image uses a Meshy render or Claude-written prompt as its foundation.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label teal">Open with the experiment — live demo</div>
+        <div class="watch-item"><div class="watch-icon">💻</div>Take a Session 2 Genzcarwash image. Regenerate it using the Meshy screenshot as image reference. Show both outputs side by side.</div>
+        <div class="watch-item"><div class="watch-icon">🗣️</div>"Which one belongs more specifically to Genzcarwash's world?" The answer should be obvious. That's the point.</div>
+        <div style="font-size:12px;color:var(--gray);font-style:italic;margin-top:6px">Keep demo to 10 minutes. The remaining 80 minutes belong to teams.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label teal">The five library scenes — remind teams</div>
+        <div class="watch-item"><div class="watch-icon">🖼️</div>Opening scene · Service/product moment · Human/cultural moment · Closing scene · The reel moment (single frame that stops a scroll)</div>
+        <div class="watch-item"><div class="watch-icon">📌</div">These five images become storyboard panel references on Day 4. They need to be specific and client-ready.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label teal">Circulation questions</div>
+        <div class="watch-item"><div class="watch-icon">❓</div>"Is this image specific to your client — or could it belong to anyone?"</div>
+        <div class="watch-item"><div class="watch-icon">❓</div>"Did you use the Meshy render as reference? Show me."</div>
+        <div class="watch-item"><div class="watch-icon">❓</div>"What Claude prompt produced this? Read it to me."</div>
+        <div class="watch-item"><div class="watch-icon">❓</div>"Is this image Caribbean enough? Does it feel like the right island?"</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label red">Watch for</div>
+        <div class="fix-item"><div class="watch-icon">⚠️</div>Teams hoarding weak outputs. "5 strong images beats 20 mediocre ones." If they have 15 images and none are portfolio-ready — call it out directly.</div>
+        <div class="fix-item"><div class="watch-icon">⚠️</div>Teams not iterating — generating once and keeping the first result. Push them: "Iterate at least twice on each scene before you keep it."</div>
+        <div class="fix-item"><div class="watch-icon">⚠️</div>Character brief teams (Outsource Dev) not building their character reference yet. Remind them: the Character Builder needs to happen today.</div>
+      </div>
+
+      <div class="done-box">
+        <strong>Done when:</strong> Every team has minimum 5 strong concept images in OpenArt. At least one uses a Meshy render as image reference. Character Builder started for character-brief teams.
+      </div>
+
+      <div class="transition-box">
+        <div class="transition-label">Move to Session 6</div>
+        <div class="transition-text">"You've generated real assets for your client's world. Now take them back to your moodboard — does the board still hold? Or did the tools take you somewhere better?"</div>
+      </div>
+
+      <textarea class="notes-area" placeholder="Notes — which teams have strong concept libraries? Who needs help?"></textarea>
+    </div>
+  </div>
+
+  <!-- SESSION 6 -->
+  <div class="session-card">
+    <div class="session-header" onclick="toggleCard(this)">
+      <div class="session-header-left">
+        <div class="session-badge" style="background:rgba(232,87,58,0.15);color:var(--coral)">S6</div>
+        <div>
+          <div class="session-name">Moodboard Refinement</div>
+          <div class="session-time">2:30 – 3:30 · 60 minutes · Team work</div>
+        </div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="session-body">
+
+      <div class="slide-tracker">
+        <div class="slide-tracker-label">Slides in this session</div>
+        <div class="slide-pills">
+          <span class="slide-pill">Slides 34–37</span>
+          <span class="slide-pill">Does It Still Hold?</span>
+          <span class="slide-pill">Three Things to Update</span>
+          <span class="slide-pill">Your Turn</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label coral">What this session achieves</div>
+        <div class="watch-item"><div class="watch-icon">🎯</div>Teams replace placeholder images with their own generated assets and confirm the moodboard still argues for the same creative direction. This board goes to the client tomorrow.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label coral">The three things to update</div>
+        <div class="watch-item"><div class="watch-icon">1️⃣</div>Replace at least 3 placeholder images with real OpenArt outputs</div>
+        <div class="watch-item"><div class="watch-icon">2️⃣</div>Confirm the colour palette still matches what they generated today</div>
+        <div class="watch-item"><div class="watch-icon">3️⃣</div>Update the reel moment callout — did today's generation produce something better?</div>
+        <div style="font-size:12px;color:var(--gray);font-style:italic;margin-top:6px">Refinement, not rebuilding. Pick the three most important changes and make those. Don't rebuild from scratch.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label coral">The Day 3 question list — check this</div>
+        <div class="watch-item"><div class="watch-icon">📋</div>Ask every team: "Is there anything on your moodboard right now that only the client can confirm?" That goes on the Day 3 question list before this session ends.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label red">Watch for</div>
+        <div class="fix-item"><div class="watch-icon">⚠️</div>Teams rebuilding their entire moodboard from scratch — they're stalling. Redirect: "Pick the three most important changes. Make those. Move on."</div>
+        <div class="fix-item"><div class="watch-icon">⚠️</div>Moodboards that still look like Day 1 — no generated assets added. This team hasn't done the work. Address directly.</div>
+      </div>
+
+      <div class="done-box">
+        <strong>Done when:</strong> Every team has a Canva moodboard with at least 3 real generated images, a confirmed colour palette, and a shareable link. Ready to show a client.
+      </div>
+
+      <div class="transition-box">
+        <div class="transition-label">Move to Session 7</div>
+        <div class="transition-text">"Your moodboard is client-ready. Tomorrow you walk into a real meeting. Let's make sure you know exactly what you're doing when you get there."</div>
+      </div>
+
+      <textarea class="notes-area" placeholder="Notes — which moodboards are client-ready? Which need work overnight?"></textarea>
+    </div>
+  </div>
+
+  <!-- SESSION 7 -->
+  <div class="session-card">
+    <div class="session-header" onclick="toggleCard(this)">
+      <div class="session-header-left">
+        <div class="session-badge" style="background:rgba(240,165,0,0.15);color:var(--gold)">S7</div>
+        <div>
+          <div class="session-name">Day 3 Client Meeting Prep</div>
+          <div class="session-time">3:30 – 4:00 · 30 minutes · Full group</div>
+        </div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="session-body">
+
+      <div class="slide-tracker">
+        <div class="slide-tracker-label">Slides in this session</div>
+        <div class="slide-pills">
+          <span class="slide-pill">Slides 38–42</span>
+          <span class="slide-pill">Three Roles</span>
+          <span class="slide-pill">The Golden Rule</span>
+          <span class="slide-pill">What You Present</span>
+          <span class="slide-pill">Assign + Rehearse</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label gold">What this session achieves</div>
+        <div class="watch-item"><div class="watch-icon">🎯</div>Every team assigns their three meeting roles, finalises their question list, and does a 3-minute internal rehearsal. They leave today ready to walk into a client meeting tomorrow.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label gold">The three roles — assign them now</div>
+        <div class="watch-item"><div class="watch-icon">🎬</div><strong style="color:var(--white)">Presenter</strong> — introduces the team, walks through creative direction, shows the moodboard</div>
+        <div class="watch-item"><div class="watch-icon">📝</div><strong style="color:var(--white)">Note-taker</strong> — writes everything the client says. Everything. Their notes are the most valuable document of the week.</div>
+        <div class="watch-item"><div class="watch-icon">❓</div><strong style="color:var(--white)">Questioner</strong> — works through the question list, asks follow-ups, closes with "What haven't we asked that we should have?"</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label gold">The Style References reminder</div>
+        <div class="cue gold">"In your Day 3 meeting — open the Master Hub Style References. Show your client the two styles you identified today. 60 seconds each. Let them react. Their reaction is your creative direction confirmed."</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label gold">The rehearsal — make this real</div>
+        <div class="watch-item"><div class="watch-icon">🗣️</div>Give teams 3 minutes right now. Presenter walks through the meeting structure out loud. Note-taker has a clean page. Questioner reads the question list.</div>
+        <div class="watch-item"><div class="watch-icon">🗣️</div>After the rehearsal, ask each Presenter: "Say your one-sentence creative direction. Right now. Without looking."</div>
+        <div class="watch-item"><div class="watch-icon">📋</div">Check every team's question list has "What haven't we asked that we should have?" at the bottom.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label red">Watch for</div>
+        <div class="fix-item"><div class="watch-icon">⚠️</div>Teams assigning the most confident person as Presenter by default. Encourage rotation — every student should present at some point across the three client meetings.</div>
+        <div class="fix-item"><div class="watch-icon">⚠️</div>Question lists that are too short or too generic. Push: "What do you genuinely not know about your client that affects how you make this film?"</div>
+        <div class="fix-item"><div class="watch-icon">⚠️</div>Remote teams who feel anxious about the meeting format. Reassure: "The client knows you're students. They signed up for this. Your job is to show up prepared and listen."</div>
+      </div>
+
+      <div class="done-box">
+        <strong>Done when:</strong> Every team has roles assigned, question list finalised, and the Presenter has said their creative direction sentence out loud without notes.
+      </div>
+
+      <div class="block" style="margin-top:16px">
+        <div class="block-label gold">Your closing line</div>
+        <div class="cue gold">"Tomorrow the studio runs and the clients arrive. Your moodboard is ready. Your questions are ready. You are ready. Day 3 — 9:00 AM."</div>
+      </div>
+
+      <textarea class="notes-area" placeholder="End of day notes — team roles, question list quality, anything to address before Day 3..."></textarea>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggleCard(header){
+  const card = header.closest('.session-card');
+  card.classList.toggle('open');
+}
+</script>
+</body>
+</html>
